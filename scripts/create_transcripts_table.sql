@@ -54,4 +54,3 @@ ALTER TABLE transcripts ALTER COLUMN transcription_status SET NOT NULL;
 ALTER TABLE transcripts ALTER COLUMN transcription_rescue_used SET NOT NULL;
 ALTER TABLE transcripts ALTER COLUMN created_at SET NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_transcripts_drive_file_id ON transcripts (drive_file_id);
-CREATE INDEX IF NOT EXISTS ix_transcripts_drive_file_id ON transcripts (drive_file_id);
