@@ -62,6 +62,9 @@ If using a personal/shared Drive folder, share that folder with the service-acco
 
 ### Google auth mode B: OAuth refresh token
 
+> **Security warning — local development only:** The current OAuth callback returns the refresh token in its HTTP JSON response and does not validate the OAuth state against a server-side session. Do not expose these helper endpoints publicly or use this flow in production as-is. Prefer a restricted service account for a controlled demo, or implement session-bound state validation and secure server-side token storage before production use.
+
+
 ### Get Google refresh token quickly (helper endpoints)
 
 Use this only for OAuth mode (when `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN` are used).
@@ -123,6 +126,8 @@ npx vite --host 127.0.0.1 --port 5173
 This avoids npm argument parsing quirks that can happen with `npm run dev -- --host ... --port ...` in some shells.
 
 ## 6) Use the dashboard
+
+**Demo-data safety:** Use synthetic or anonymized records for public demos and evaluation. Never commit real call recordings, transcripts, phone numbers, student/customer details, OAuth tokens, service-account JSON, or API keys.
 
 1. Click **Fetch from Drive**.
 2. Backend lists `.txt` files and supported audio files from Google Drive, then skips already ingested `drive_file_id` values.
