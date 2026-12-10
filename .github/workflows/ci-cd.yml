@@ -2,7 +2,7 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "alignerr/**" ]
   pull_request:
     branches: [ main ]
 
@@ -35,14 +35,14 @@ jobs:
       - name: Install backend dependencies
         run: |
           cd backend
-          pip install -r requirements.txt || pip install fastapi sqlalchemy psycopg2-binary
+          pip install -e ".[dev]"
       - name: Run DB migration
         run: |
           psql postgresql://myuser:mypass@localhost:5432/transcripts -f scripts/create_transcripts_table.sql
       - name: Run backend tests
         run: |
           cd backend
-          pytest || echo "No backend tests yet"
+          pytest -q
       - name: Install frontend dependencies
         run: |
           cd frontend
@@ -50,11 +50,11 @@ jobs:
       - name: Run frontend tests
         run: |
           cd frontend
-          npm test || echo "No frontend tests yet"
+          npm test -- --reporter=default
       - name: Build frontend
         run: |
           cd frontend
           npm run build
       - name: Validate MCP Toolbox config
         run: |
-          test -f tools.yaml && echo "tools.yaml found" || echo "tools.yaml missing"
+          test -f tools.yaml
