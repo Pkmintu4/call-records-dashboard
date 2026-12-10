@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), env_file_encoding="utf-8", extra="ignore")
 
     app_env: str = "dev"
-    database_url: str = "postgresql+psycopg2://neondb_owner:npg_68tpDUEekCWT@ep-flat-mode-amli39xq-pooler.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+    database_url: str = "sqlite:///./call_records.db"
     cors_origins: list[str] = Field(default_factory=lambda: [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -89,7 +89,7 @@ class Settings(BaseSettings):
     def normalize_database_url(cls, value: object) -> str:
         raw = str(value or "").strip()
         if not raw:
-            return "postgresql+psycopg2://postgres:postgres@localhost:5432/call_records"
+            return "sqlite:///./call_records.db"
         if raw.startswith("postgres://"):
             return "postgresql+psycopg2://" + raw[len("postgres://") :]
         if raw.startswith("postgresql://"):
