@@ -47,6 +47,8 @@ def test_dashboard_smoke_endpoints_return_200() -> None:
 
 
 def test_google_auth_url_endpoint_responds() -> None:
+    # The route only needs a client ID to construct the URL; no live Google call is made.
+    settings.google_client_id = "test-client-id"
     with _client() as client:
         response = client.get("/api/google/auth-url")
 
