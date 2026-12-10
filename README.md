@@ -138,7 +138,7 @@ Filtering applied during ingest:
 - `.txt` transcript files (filename keyword match) and supported audio (`.mp3`, `.wav`, `.m4a`, `.flac`, `.ogg`, `.amr`, `.aac`)
 - `.txt` filename must contain `transcript` (configurable via `TRANSCRIPT_FILENAME_KEYWORD`)
 - minimum content length enforced via `TRANSCRIPT_MIN_CHARS` (default `30`)
-- allowed transcript languages for audio are configurable via `ALLOWED_TRANSCRIPT_LANGUAGES` (default `en,hi,te`)
+- allowed transcript languages for audio are configurable via `ALLOWED_TRANSCRIPT_LANGUAGES` (default `en,te`)
 
 For re-transcribing existing call recordings with better quality:
 - Enable `Force reprocess duplicates` in the dashboard.
@@ -229,14 +229,14 @@ Use any free Postgres provider (Neon or Supabase) and paste its connection strin
    - `DATABASE_URL` (from Neon/Supabase)
    - `GOOGLE_SERVICE_ACCOUNT_FILE` or `GOOGLE_SERVICE_ACCOUNT_JSON`
    - `GOOGLE_SERVICE_ACCOUNT_SUBJECT` (optional)
-   - `GOOGLE_SPEECH_LANGUAGE_CODES` (example: `["en-US","hi-IN","te-IN"]`)
+   - `GOOGLE_SPEECH_LANGUAGE_CODES` (example: `["en-IN","te-IN"]`)
    - `GOOGLE_CLIENT_ID` (OAuth mode only)
    - `GOOGLE_CLIENT_SECRET` (OAuth mode only)
    - `GOOGLE_REFRESH_TOKEN` (OAuth mode only)
    - `GOOGLE_DRIVE_FOLDER_ID`
    - `GOOGLE_REDIRECT_URI`
    - `AUDIO_INGEST_ENABLED`
-   - `ALLOWED_TRANSCRIPT_LANGUAGES` (example: `["en","hi","te"]`)
+   - `ALLOWED_TRANSCRIPT_LANGUAGES` (example: `["en","te"]`)
    - `TRANSCRIPTION_TIMEOUT_SECONDS`
    - `TRANSCRIPTION_MAX_AUDIO_MB`
    - `OPENAI_API_KEY`
